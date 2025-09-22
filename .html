@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Win-Loss Counter</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: sans-serif;
+    background: #1b1b1b;
+    color: white;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  .counter {
+    font-size: 24px;
+    margin: 10px 0;
+  }
+
+  .button-container {
+    display: flex;
+    gap: 10px; /* space between buttons */
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .win {
+    background: #4CAF50;
+    color: white;
+  }
+
+  .loss {
+    background: #F44336;
+    color: white;
+  }
+
+  .reset {
+    background: #FFCC00;
+    color: black;
+  }
+</style>
+</head>
+<body>
+
+<h1>Win-Loss Counter</h1>
+<div class="counter" id="winCount">Wins: 0</div>
+<div class="counter" id="lossCount">Losses: 0</div>
+
+<div class="button-container">
+  <button class="win" id="winBtn">Win</button>
+  <button class="loss" id="lossBtn">Loss</button>
+  <button class="reset" id="resetBtn">Reset</button>
+</div>
+
+<script>
+  let wins = 0;
+  let losses = 0;
+
+  const winCount = document.getElementById("winCount");
+  const lossCount = document.getElementById("lossCount");
+
+  document.getElementById("winBtn").addEventListener("click", () => {
+    wins++;
+    winCount.textContent = `Wins: ${wins}`;
+  });
+
+  document.getElementById("lossBtn").addEventListener("click", () => {
+    losses++;
+    lossCount.textContent = `Losses: ${losses}`;
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    wins = 0;
+    losses = 0;
+    winCount.textContent = `Wins: ${wins}`;
+    lossCount.textContent = `Losses: ${losses}`;
+  });
+</script>
+
+</body>
+</html>
